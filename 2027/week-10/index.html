@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Festival of Lights Power Rankings</title>
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Hockey Squad Power Rankings">
+<meta property="og:description" content="1. Tapps Tiger Muskies · 2. Chiang Mai Knockouts · 3. HutsonBrothersRazzleDazzleShow">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@700;900&family=Saira+Condensed:wght@500;700&family=Saira:wght@400;500&family=Anton&family=Questrial&family=Suez+One&display=swap">
+<style>
+  /* The arena scoreboard up top, 1990 Score hockey cards below. One dark look on
+     purpose, whatever the phone's setting. */
+  /* Doto draws "." as a plus, so 98.9 read as 98+9: take just the period from a plain bold face */
+  @font-face { font-family: "LED Dot"; src: local("Arial-BoldMT"), local("Arial Bold"), local("Helvetica-Bold"), local("Helvetica Bold"); unicode-range: U+2E; }
+  :root {
+    --arena: #0b0f14;
+    --panel: #121922;
+    --panel-edge: #232e3b;
+    --text: #eef2f6;
+    --soft: #c9d2dc;
+    --muted: #8391a2;
+    --amber: #ffb627;
+    --amber-dim: #8a6a2a;
+    --red: #ff4b3e;
+    --green: #3ee07a;
+    --glow-amber: 0 0 10px rgba(255, 182, 39, .45);
+    --glow-red: 0 0 10px rgba(255, 75, 62, .5);
+    --led: "LED Dot", "Doto", ui-monospace, Menlo, monospace;
+    --label: "Saira Condensed", "Arial Narrow", sans-serif;
+    --body: "Saira", "Helvetica Neue", Arial, sans-serif;
+    --anton: "Anton", "Impact", "Arial Narrow", sans-serif;
+    --card-text: "Questrial", "Avant Garde", "Century Gothic", sans-serif;
+    --card-blue: #5064c9;
+    --card-navy: #1b2a7a;
+    --banner-blue: #2c4fbe;
+    --card-red: #e3312f;
+    --purple: #7a3aa3;
+    --butter: #f6f0a6;
+    --maroon: #6c2250;
+    --logo-yellow: #ffe01a;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: radial-gradient(120% 60% at 50% 0%, #17212c 0%, var(--arena) 60%) var(--arena);
+    color: var(--text);
+    font: 400 16.5px/1.55 var(--body);
+    padding-inline: 16px;
+    padding-block: calc(20px + env(safe-area-inset-top, 0px)) calc(40px + env(safe-area-inset-bottom, 0px));
+  }
+  .wrap { max-width: 640px; margin: 0 auto; display: grid; gap: 34px; }
+  /* LED panel: a faint grid of unlit bulbs */
+  .panel, .game, header.masthead {
+    background-color: var(--panel);
+    background-image: radial-gradient(rgba(255, 255, 255, .045) 1px, transparent 1.3px);
+    background-size: 6px 6px;
+    border: 1px solid var(--panel-edge);
+    border-radius: 10px;
+  }
+
+  header.masthead { display: grid; gap: 10px; padding: 18px 16px 20px; border-top: 4px solid var(--red); }
+  .eyebrow { margin: 0; font: 700 14px/1.2 var(--label); letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+  h1 { margin: 0; font: 900 clamp(30px, 8.6vw, 46px)/1.05 var(--led); color: var(--amber); text-shadow: var(--glow-amber); text-transform: uppercase; text-wrap: balance; }
+  .week-line { margin: 0; font: 700 15px/1.3 var(--label); letter-spacing: .12em; text-transform: uppercase; color: var(--red); text-shadow: var(--glow-red); font-variant-numeric: tabular-nums; }
+  .intro { display: grid; gap: 10px; margin-top: 4px; }
+  .intro p { margin: 0; color: var(--soft); max-width: 62ch; }
+  .intro:empty { display: none; }
+  .sample { margin: 0 0 4px; padding: 8px 12px; border: 1px dashed var(--muted); border-radius: 6px; font-size: 14px; color: var(--muted); }
+
+  h2.section { margin: 0 0 12px; font: 700 20px/1 var(--label); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+
+  /* the week */
+  .games { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; }
+  .game { padding: 10px 12px; display: grid; gap: 6px; }
+  .game .line { display: grid; grid-template-columns: 22px 1fr auto; align-items: center; gap: 10px; color: var(--muted); font: 500 16px/1.2 var(--label); text-transform: uppercase; letter-spacing: .03em; }
+  .game .line.win { color: var(--text); }
+  .game .nm { overflow-wrap: anywhere; }
+  .game .sc { font: 900 22px/1 var(--led); color: var(--amber-dim); font-variant-numeric: tabular-nums; }
+  .game .line.win .sc { color: var(--amber); text-shadow: var(--glow-amber); }
+  .awards { margin: 14px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+  .award { display: grid; gap: 6px; align-content: start; padding: 12px; background: var(--panel); border: 1px solid var(--panel-edge); border-radius: 10px; }
+  .award dt { font: 700 13px/1.2 var(--label); letter-spacing: .14em; text-transform: uppercase; color: var(--red); }
+  .award dd { margin: 0; display: grid; gap: 4px; }
+  .award .big { font: 900 30px/1 var(--led); color: var(--amber); text-shadow: var(--glow-amber); font-variant-numeric: tabular-nums; }
+  .award .by { font-size: 14.5px; line-height: 1.35; color: var(--soft); overflow-wrap: anywhere; }
+
+  /* the rankings, on 1990 Score hockey cards: each tier gets the front's
+     "Future Superstar" banner, each team the back of a card */
+  .tier-group { display: grid; gap: 22px; }
+  .tier-group + .tier-group { margin-top: 34px; }
+  h2.tier { margin: 0; background: var(--banner-blue); border-block: 6px solid var(--card-red); outline: 3px solid #fbfbf7; outline-offset: -9px; padding: 14px 16px 12px; text-align: center; }
+  h2.tier span { font: 400 clamp(28px, 8.4vw, 40px)/1 var(--anton); color: var(--logo-yellow); text-transform: uppercase; letter-spacing: .02em; -webkit-text-stroke: 1.5px var(--card-navy); paint-order: stroke fill; text-shadow: 3px 3px 0 var(--card-navy); }
+  .tier-blurb p { margin: 0; color: var(--soft); }
+  .team {
+    background: var(--card-blue);
+    border: 6px solid #fbfbf7;
+    border-radius: 10px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, .5);
+    padding: 8px 10px 12px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 43%;
+    grid-template-areas: "num photo" "panels photo" "score photo" "record record";
+    column-gap: 10px;
+    color: #141414;
+  }
+  .team { position: relative; }
+  /* One gold cup per league title, in the card's top-right corner. */
+  .cups { position: absolute; top: 6px; right: 8px; display: flex; gap: 3px; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .cups svg { width: 26px; height: 35px; display: block; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .45)); }
+  .cups:focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: 4px; }
+  /* Hover, or tap on a phone, names the seasons. */
+  .cups-tip { position: absolute; top: calc(100% + 6px); right: 0; z-index: 2; white-space: nowrap; padding: 5px 9px; border-radius: 6px; background: var(--card-navy); color: #fff; font: 600 13px/1.2 var(--label); box-shadow: 0 4px 12px rgba(0, 0, 0, .4); opacity: 0; visibility: hidden; transition: opacity .12s; }
+  .cups:hover .cups-tip, .cups:focus .cups-tip { opacity: 1; visibility: visible; }
+  .num-row { grid-area: num; display: flex; align-items: center; gap: 8px; min-height: 40px; }
+  .num { font: 400 36px/1 var(--anton); color: #fff; text-shadow: 2px 2px 0 rgba(0, 0, 0, .25); font-variant-numeric: tabular-nums; }
+  .move { font: 700 13px/1 var(--label); padding: 4px 7px; border-radius: 999px; background: #fff; white-space: nowrap; }
+  .move.up { color: #13804a; }
+  .move.down { color: #c62828; }
+  .move.same { color: #e3e8ff; background: transparent; }
+  .move.new { color: var(--card-navy); }
+  .photo { grid-area: photo; align-self: center; }
+  .photo .logo { width: 100%; height: auto; aspect-ratio: 1; border-radius: 50%; border: 8px solid var(--card-red); background: radial-gradient(circle at 50% 42%, #fff 0 48%, #cfd5dc 100%); object-fit: contain; padding: 3px; display: block; }
+  .photo .logo.mono { display: grid; place-items: center; font: 400 48px/1 var(--anton); color: var(--card-blue); }
+  .panels { grid-area: panels; display: grid; }
+  .name { margin: 0; background: #fff; padding: 12px 8px 10px; text-align: center; font: 400 clamp(22px, 6.6vw, 30px)/1.02 var(--anton); text-transform: uppercase; letter-spacing: .01em; color: var(--card-blue); -webkit-text-stroke: .6px var(--card-navy); overflow-wrap: anywhere; }
+  .band { margin: 0; background: var(--purple); color: #fff; padding: 7px 8px 6px; text-align: center; font: 400 16px/1.1 var(--anton); text-transform: uppercase; letter-spacing: .03em; overflow-wrap: anywhere; }
+  .bio { margin: 0; background: #fff; padding: 8px 6px 10px; text-align: center; font: 500 13.5px/1.35 var(--label); color: #1b1b1b; }
+  .bio span { display: inline-block; margin: 0 4px; }
+  .bio b { font-weight: 500; }
+  /* where the Score logo sits on the real card: this team's score for the week */
+  .wk-score { grid-area: score; margin: 10px 0 2px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .wk-pts { position: relative; display: inline-block; padding-left: 24px; font: 400 36px/1 var(--anton); color: var(--logo-yellow); transform: skewX(-12deg); text-shadow: 2px 2px 0 #111, 3px 3px 0 #111; font-variant-numeric: tabular-nums; }
+  .wk-pts::before { content: ""; position: absolute; left: 0; top: 22%; width: 22px; height: 56%; background: repeating-linear-gradient(180deg, var(--logo-yellow) 0 3px, transparent 3px 7px); clip-path: polygon(45% 0, 100% 0, 100% 100%, 0 100%); }
+  .wk-label { font: 700 12px/1 var(--label); letter-spacing: .14em; text-transform: uppercase; color: #fff; }
+  .record { grid-area: record; margin-top: 10px; background: var(--butter); padding: 12px 12px 14px; }
+  .record h4 { margin: 0 0 6px; text-align: center; font: 700 14.5px/1.25 var(--label); letter-spacing: .04em; text-transform: uppercase; color: var(--maroon); }
+  .record table { width: 100%; border-collapse: collapse; font: 500 14.5px/1.25 var(--label); color: #1d1420; font-variant-numeric: tabular-nums; }
+  .record th, .record td { padding: 5px 4px; text-align: right; vertical-align: top; }
+  .record th:nth-child(-n+2), .record td:nth-child(-n+2) { text-align: left; }
+  /* The result column, right-aligned top to bottom; the totals row's first cell spans two columns.
+     The record hangs left from that edge into the empty space beside "Season totals", so it never
+     wraps or widens the column. */
+  .record thead th:nth-child(3), .record tbody td:nth-child(3) { text-align: right; }
+  .record tfoot td:nth-child(2) { position: relative; }
+  .record tfoot .rec { position: absolute; top: 5px; right: 4px; white-space: nowrap; }
+  .record thead th { color: var(--maroon); font-weight: 700; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; border-top: 2px solid var(--maroon); border-bottom: 1.5px solid var(--maroon); }
+  .record td.opp { overflow-wrap: anywhere; }
+  .record tfoot th, .record tfoot td { color: var(--maroon); font-weight: 700; border-top: 1.5px solid var(--maroon); border-bottom: 2px solid var(--maroon); }
+  .record tfoot th { font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
+  .res.w { color: #13804a; font-weight: 700; }
+  .res.l { color: #c62828; font-weight: 700; }
+  .record .note { margin-top: 10px; display: grid; gap: 8px; font: 400 16px/1.45 var(--card-text); color: #111; text-align: justify; -webkit-hyphens: auto; hyphens: auto; }
+  .record .note p { margin: 0; }
+  .logo { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; background: #1b2430; border: 2px solid var(--panel-edge); display: block; }
+  .logo.sm { width: 22px; height: 22px; border-width: 1px; }
+  .logo.mono { display: grid; place-items: center; font: 700 15px/1 var(--label); color: var(--muted); }
+  .logo.mono.sm { font-size: 9px; }
+
+  footer { font-size: 13.5px; color: var(--muted); border-top: 1px solid var(--panel-edge); padding-top: 14px; }
+  footer p { margin: 0; }
+</style>
+<style>
+  /* Hanukkah skin: a winter night in blue and silver, lit by a menorah (gold, candle flame),
+     royal-blue trading cards, dreidel-letter tier banners. Only colors, faces and decorations change.
+     The masthead menorah shows the 4th night (Monday, December 7, 2026): candles go in from the
+     right as you face it, one more each night, plus the shamash, the raised helper candle in the middle. */
+  :root {
+    --arena: #060b1f;
+    --panel: #0e1836;
+    --panel-edge: #26386e;
+    --text: #f2f5fc;
+    --soft: #d4dcf0;
+    --muted: #93a3c9;
+    --amber: #ffcf4a;
+    --amber-dim: #7d6526;
+    --red: #8ec5ff;
+    --green: #c9d6f2;
+    --glow-amber: 0 0 12px rgba(255, 207, 74, .55);
+    --glow-red: 0 0 10px rgba(142, 197, 255, .55);
+    --card-blue: #1f48a8;
+    --card-navy: #0a1847;
+    --banner-blue: #12398f;
+    --card-red: #d6aa3c;
+    --purple: #0a1847;
+    --butter: #f2f6fd;
+    --maroon: #163b8c;
+    --logo-yellow: #ffd75e;
+    --silver: #dfe6f3;
+    --festive: "Suez One", "Georgia", serif;
+  }
+  body {
+    background:
+      radial-gradient(60% 26% at 50% 0%, rgba(255, 200, 90, .13), transparent 70%),
+      radial-gradient(120% 60% at 50% 0%, #142a66 0%, var(--arena) 62%) var(--arena);
+    background-attachment: fixed;
+  }
+  /* a faint field of stars behind everything */
+  body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .5;
+    background-image: radial-gradient(1.2px 1.2px at 12% 18%, #fff, transparent), radial-gradient(1px 1px at 78% 9%, #fff, transparent),
+      radial-gradient(1.4px 1.4px at 46% 34%, #cfe0ff, transparent), radial-gradient(1px 1px at 88% 52%, #fff, transparent),
+      radial-gradient(1.2px 1.2px at 22% 66%, #cfe0ff, transparent), radial-gradient(1px 1px at 64% 82%, #fff, transparent),
+      radial-gradient(1px 1px at 6% 90%, #fff, transparent), radial-gradient(1.3px 1.3px at 94% 94%, #cfe0ff, transparent); }
+
+  header.masthead { position: relative; border-top-color: var(--amber); overflow: hidden; text-align: center; justify-items: center;
+    background-image: radial-gradient(55% 42% at 50% 22%, rgba(255, 196, 80, .16), transparent 72%), radial-gradient(rgba(255, 255, 255, .045) 1px, transparent 1.3px);
+    background-size: auto, 6px 6px; }
+  .menorah { width: min(300px, 86%); height: auto; display: block; margin: 2px auto 0; overflow: visible; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .5)); }
+  .menorah .flame { animation: flicker 1.6s ease-in-out var(--d) infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
+  .menorah .halo { animation: glow 2.2s ease-in-out var(--d) infinite alternate; }
+  @keyframes flicker { 0% { transform: none; } 30% { transform: scale(.94, 1.06) skewX(-3deg); } 60% { transform: scale(1.04, .96) skewX(2deg); } 100% { transform: scale(.97, 1.04) skewX(-1deg); } }
+  @keyframes glow { from { opacity: .65; } to { opacity: 1; } }
+  .night { margin: -2px 0 4px; font: 700 13px/1.2 var(--label); letter-spacing: .2em; text-transform: uppercase; color: var(--amber); text-shadow: var(--glow-amber); }
+  .eyebrow { color: var(--green); }
+  h1 { font: 400 clamp(30px, 8.6vw, 46px)/1.12 var(--festive); letter-spacing: .01em; text-transform: none; color: var(--silver); text-shadow: 0 0 16px rgba(142, 197, 255, .45), 3px 3px 0 var(--card-navy); }
+  h1 em { font-style: normal; color: var(--amber); text-shadow: 0 0 16px rgba(255, 207, 74, .55), 3px 3px 0 var(--card-navy); }
+  .intro { justify-items: center; }
+  .intro p { text-align: left; }
+
+  h2.section { color: var(--silver); font: 400 23px/1.15 var(--festive); letter-spacing: .02em; text-transform: none; text-shadow: 0 0 12px rgba(142, 197, 255, .4); }
+  .award { border-color: #2f4686; }
+  .award dt::before { margin-right: 6px; }
+  .award:nth-child(1) dt::before { content: "🕯️"; }
+  .award:nth-child(2) dt::before { content: "🥔"; }
+  .award:nth-child(3) dt::before { content: "🫒"; }
+  .award:nth-child(4) dt::before { content: "🔥"; }
+  .award:nth-child(5) dt::before { content: "🍩"; }
+  .award:nth-child(6) dt::before { content: "🪙"; }
+
+  /* tier banners: royal blue with a faint field of six-pointed stars, and a dreidel letter for each tier:
+     gimel (take the whole pot), hey (take half), nun (nothing), shin (put one in) */
+  h2.tier {
+    background-color: var(--banner-blue);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.13' stroke-width='1.4'%3E%3Cpath d='M20 9l7.5 13h-15z'/%3E%3Cpath d='M20 27l7.5-13h-15z'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 40px 40px;
+    border-block-color: var(--silver);
+    outline-color: var(--amber);
+  }
+  h2.tier span { font: 400 clamp(25px, 7.4vw, 38px)/1.12 var(--festive); letter-spacing: .01em; text-transform: none; color: #fff; -webkit-text-stroke: 1px var(--card-navy); text-shadow: 3px 3px 0 var(--card-navy), 0 0 16px rgba(0, 0, 0, .5); }
+  h2.tier span::before { display: inline-grid; place-items: center; width: 1.45em; height: 1.45em; margin-right: .3em; vertical-align: .05em; border-radius: 7px; background: linear-gradient(135deg, #fff1b0, #e2b23f 50%, #9c6b16); color: var(--card-navy); -webkit-text-stroke: 0; text-shadow: none; font: 400 .78em/1 var(--festive); box-shadow: 2px 2px 0 var(--card-navy); }
+  .tier-1 h2.tier span::before { content: "ג"; }
+  .tier-2 h2.tier span::before { content: "ה"; }
+  .tier-3 h2.tier span::before { content: "נ"; }
+  .tier-4 h2.tier span::before { content: "ש"; }
+
+  /* the cards: royal-blue stock, silver borders, gold rings */
+  .team { border-color: var(--silver); box-shadow: 0 12px 28px rgba(0, 0, 0, .6), 0 0 24px rgba(255, 207, 74, .12); }
+  .name { color: var(--card-blue); -webkit-text-stroke: .6px var(--card-navy); }
+  .band { color: var(--logo-yellow); letter-spacing: .06em; }
+  .move.same { color: #dce6ff; }
+  .photo .logo { border-color: var(--card-red); background: radial-gradient(circle at 50% 42%, #fff 0 48%, #d9e2f2 100%); box-shadow: 0 0 0 3px var(--silver); }
+  .record { position: relative; }
+  /* a six-pointed star in the corner of each record sheet */
+  .record::after { content: ""; position: absolute; top: 4px; right: 4px; width: 44px; height: 44px; pointer-events: none; opacity: .22;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='none' stroke='%23163b8c' stroke-width='2.4' stroke-linejoin='round'%3E%3Cpath d='M20 4l13.9 24H6.1z'/%3E%3Cpath d='M20 36L6.1 12h27.8z'/%3E%3C/g%3E%3C/svg%3E") no-repeat top right / contain; }
+  .record h4 span { display: none; }
+  .record h4::before { content: "✡ "; }
+  .record h4::after { content: " ✡"; }
+  .res.w { color: #13804a; }
+  .res.l { color: #c62828; }
+
+  /* the leader's card gets a dreidel spinning on top, landing on gimel now and then */
+  .perch:not(.rank-1) { display: none; }
+  .perch { position: absolute; top: -48px; left: 34%; z-index: 1; width: 36px; height: 54px; pointer-events: none; }
+  .perch svg { width: 100%; height: 100%; display: block; overflow: visible; transform-origin: 50% 95%; animation: spin 4s ease-in-out infinite; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .5)); }
+  .perch::after { content: "Gimel! Takes the pot"; position: absolute; bottom: 24px; left: 42px; padding: 3px 8px; border-radius: 10px 10px 10px 2px; background: var(--silver); color: var(--card-navy); font: 400 12px/1.2 var(--festive); white-space: nowrap; box-shadow: 0 2px 6px rgba(0, 0, 0, .4); opacity: 0; animation: speak 4s ease-in-out infinite; }
+  @keyframes spin {
+    0% { transform: rotate(0) scaleX(1); } 8% { transform: rotate(9deg) scaleX(.2); } 16% { transform: rotate(-8deg) scaleX(1); }
+    24% { transform: rotate(7deg) scaleX(.2); } 32% { transform: rotate(-6deg) scaleX(1); } 40% { transform: rotate(5deg) scaleX(.3); }
+    48% { transform: rotate(-4deg) scaleX(1); } 56% { transform: rotate(14deg) scaleX(1); } 62%, 100% { transform: rotate(0) scaleX(1); }
+  }
+  @keyframes speak { 0%, 58%, 94%, 100% { opacity: 0; } 64%, 90% { opacity: 1; } }
+
+  /* the memo: every style shares its markup, so the edition's line and stamp are added here */
+  .memo-fields dd:last-child::after { content: " (Hanukkah Edition)"; }
+  .memo-fields dd:nth-of-type(3)::before { content: "Fourth Night of Hanukkah, "; }
+  .memo::after { content: "Chag Sameach!"; position: absolute; top: 100px; right: 8px; transform: rotate(-12deg); padding: 3px 9px; border: 3px solid rgba(22, 59, 140, .72); border-radius: 4px; color: rgba(22, 59, 140, .72); font: 700 15px/1.1 "Courier Prime", monospace; letter-spacing: .08em; text-transform: uppercase; pointer-events: none; }
+  .memo-body strong { color: #163b8c; }
+
+  /* gelt comes down now and then, and a dreidel spins across the bottom */
+  .gelt { position: fixed; top: -48px; z-index: 3; font-size: 28px; opacity: 0; pointer-events: none; animation: fall 15s linear infinite; }
+  .gelt.g1 { left: 16%; animation-delay: 2s; }
+  .gelt.g2 { left: 72%; font-size: 22px; animation-delay: 8.5s; }
+  @keyframes fall {
+    0% { transform: translate(0, 0) rotateY(0); opacity: 0; }
+    5% { opacity: .95; }
+    25% { transform: translate(26px, 28vh) rotateY(360deg); }
+    50% { transform: translate(-18px, 56vh) rotateY(720deg); }
+    75% { transform: translate(22px, 84vh) rotateY(1080deg); opacity: .95; }
+    100% { transform: translate(0, 112vh) rotateY(1440deg); opacity: 0; }
+  }
+  .roll { position: fixed; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); left: 0; z-index: 3; width: 32px; height: 48px; pointer-events: none; transform: translateX(110vw); animation: roll 22s linear 5s infinite; }
+  .roll svg { width: 100%; height: 100%; display: block; transform-origin: 50% 95%; animation: whirl .5s linear infinite; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .5)); }
+  @keyframes roll { 0% { transform: translateX(110vw); } 40%, 100% { transform: translateX(-80px); } }
+  @keyframes whirl { 0% { transform: scaleX(1) rotate(-4deg); } 25% { transform: scaleX(.15) rotate(0); } 50% { transform: scaleX(-1) rotate(4deg); } 75% { transform: scaleX(-.15) rotate(0); } 100% { transform: scaleX(1) rotate(-4deg); } }
+
+  .feast { display: flex; justify-content: center; gap: 14px; font-size: 22px; letter-spacing: 0; }
+  .chag { color: var(--amber); font: 400 19px/1.3 var(--festive); letter-spacing: .02em; text-shadow: var(--glow-amber); }
+  .chag span { display: block; text-align: left; margin-top: 2px; color: var(--silver); text-shadow: none; font-size: 22px; }
+  .dreidel-key { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; align-items: center; padding: 10px 12px; border: 1px solid var(--panel-edge); border-radius: 10px; background: var(--panel); color: var(--soft); font-size: 13.5px; }
+  .dreidel-key b { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 5px; background: linear-gradient(135deg, #fff1b0, #e2b23f 50%, #9c6b16); color: var(--card-navy); font: 400 15px/1 var(--festive); }
+  .dreidel-key .key-title { grid-column: 1 / -1; color: var(--muted); font: 700 12px/1.2 var(--label); letter-spacing: .16em; text-transform: uppercase; }
+  footer p + p { margin-top: 8px; }
+  @media (prefers-reduced-motion: reduce) {
+    .menorah .flame, .menorah .halo, .perch svg, .perch::after { animation: none; }
+    .perch::after { opacity: 1; }
+    .gelt, .roll { display: none; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="dreidel-wood" x1="0" x2="1"><stop offset="0" stop-color="#7fb0ff"/><stop offset=".45" stop-color="#2f66d8"/><stop offset="1" stop-color="#173f9e"/></linearGradient>
+    <linearGradient id="dreidel-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1b0"/><stop offset=".5" stop-color="#e2b23f"/><stop offset="1" stop-color="#9c6b16"/></linearGradient>
+  </defs>
+  <symbol id="dreidel" viewBox="0 0 40 60">
+    <rect x="16.5" y="0" width="7" height="13" rx="3" fill="url(#dreidel-gold)"/>
+    <rect x="5" y="12" width="30" height="30" rx="4" fill="url(#dreidel-wood)" stroke="#dfe6f3" stroke-width="2"/>
+    <path d="M5 40h30L20 59z" fill="url(#dreidel-wood)" stroke="#dfe6f3" stroke-width="2" stroke-linejoin="round"/>
+    <text x="20" y="34.5" text-anchor="middle" font-family="Suez One, Georgia, serif" font-size="21" fill="url(#dreidel-gold)">ג</text>
+  </symbol>
+</svg>
+<main class="wrap">
+  <header class="masthead">
+    <svg class="menorah" viewBox="0 0 300 200" role="img" aria-labelledby="menorah-t"><title id="menorah-t">A menorah on the fourth night of Hanukkah: four candles and the shamash lit</title><defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1b0"/><stop offset=".45" stop-color="#e2b23f"/><stop offset="1" stop-color="#9c6b16"/></linearGradient><linearGradient id="fire" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff7a1a"/><stop offset=".55" stop-color="#ffc23a"/><stop offset="1" stop-color="#ffe98a"/></linearGradient><radialGradient id="halo"><stop offset="0" stop-color="#ffd76a" stop-opacity=".7"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></radialGradient><linearGradient id="wax-b" x1="0" x2="1"><stop offset="0" stop-color="#7fb0ff"/><stop offset=".5" stop-color="#3a78e8"/><stop offset="1" stop-color="#1f4fb5"/></linearGradient><linearGradient id="wax-w" x1="0" x2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#e9eef8"/><stop offset="1" stop-color="#b9c5dc"/></linearGradient></defs><g fill="none" stroke="url(#gold)" stroke-width="6" stroke-linecap="round"><path d="M114 105A36 18 0 0 0 186 105"/><path d="M86 105A64 32 0 0 0 214 105"/><path d="M58 105A92 46 0 0 0 242 105"/><path d="M30 105A120 60 0 0 0 270 105"/></g><rect x="146" y="66" width="8" height="114" rx="3" fill="url(#gold)"/><circle cx="150" cy="122" r="7" fill="url(#gold)"/><circle cx="150" cy="150" r="5" fill="url(#gold)"/><path d="M128 180h44l14 12H114z" fill="url(#gold)"/><rect x="108" y="191" width="84" height="5" rx="2.5" fill="#b8862b"/><path d="M21 98h18l-4 7h-10z" fill="url(#gold)"/><path d="M49 98h18l-4 7h-10z" fill="url(#gold)"/><path d="M77 98h18l-4 7h-10z" fill="url(#gold)"/><path d="M105 98h18l-4 7h-10z" fill="url(#gold)"/><path d="M177 98h18l-4 7h-10z" fill="url(#gold)"/><path d="M205 98h18l-4 7h-10z" fill="url(#gold)"/><path d="M233 98h18l-4 7h-10z" fill="url(#gold)"/><path d="M261 98h18l-4 7h-10z" fill="url(#gold)"/><path d="M141 60h18l-4 7h-10z" fill="url(#gold)"/><rect x="181.5" y="68" width="9" height="30" rx="1.5" fill="url(#wax-b)"/><path d="M186 68v-3" stroke="#3a2a12" stroke-width="1.2"/><rect x="209.5" y="68" width="9" height="30" rx="1.5" fill="url(#wax-w)"/><path d="M214 68v-3" stroke="#3a2a12" stroke-width="1.2"/><rect x="237.5" y="68" width="9" height="30" rx="1.5" fill="url(#wax-b)"/><path d="M242 68v-3" stroke="#3a2a12" stroke-width="1.2"/><rect x="265.5" y="68" width="9" height="30" rx="1.5" fill="url(#wax-w)"/><path d="M270 68v-3" stroke="#3a2a12" stroke-width="1.2"/><rect x="145" y="30" width="10" height="30" rx="1.5" fill="url(#wax-w)"/><path d="M150 30v-3" stroke="#3a2a12" stroke-width="1.2"/><g transform="translate(186 65) scale(1)"><g class="flame" style="--d:-0.37s"><circle class="halo" cx="0" cy="-10" r="17" fill="url(#halo)"/><path d="M0 -22C2 -15 7 -9 6 -4C5 1 -5 1 -6 -4C-7 -9 -2 -15 0 -22Z" fill="url(#fire)"/><path d="M0 -12C1 -8 3 -5 2.6 -3C2 -.5 -2 -.5 -2.6 -3C-3 -5 -1 -8 0 -12Z" fill="#fffbe6"/></g></g><g transform="translate(214 65) scale(1)"><g class="flame" style="--d:-0.74s"><circle class="halo" cx="0" cy="-10" r="17" fill="url(#halo)"/><path d="M0 -22C2 -15 7 -9 6 -4C5 1 -5 1 -6 -4C-7 -9 -2 -15 0 -22Z" fill="url(#fire)"/><path d="M0 -12C1 -8 3 -5 2.6 -3C2 -.5 -2 -.5 -2.6 -3C-3 -5 -1 -8 0 -12Z" fill="#fffbe6"/></g></g><g transform="translate(242 65) scale(1)"><g class="flame" style="--d:-1.11s"><circle class="halo" cx="0" cy="-10" r="17" fill="url(#halo)"/><path d="M0 -22C2 -15 7 -9 6 -4C5 1 -5 1 -6 -4C-7 -9 -2 -15 0 -22Z" fill="url(#fire)"/><path d="M0 -12C1 -8 3 -5 2.6 -3C2 -.5 -2 -.5 -2.6 -3C-3 -5 -1 -8 0 -12Z" fill="#fffbe6"/></g></g><g transform="translate(270 65) scale(1)"><g class="flame" style="--d:-1.48s"><circle class="halo" cx="0" cy="-10" r="17" fill="url(#halo)"/><path d="M0 -22C2 -15 7 -9 6 -4C5 1 -5 1 -6 -4C-7 -9 -2 -15 0 -22Z" fill="url(#fire)"/><path d="M0 -12C1 -8 3 -5 2.6 -3C2 -.5 -2 -.5 -2.6 -3C-3 -5 -1 -8 0 -12Z" fill="#fffbe6"/></g></g><g transform="translate(150 27) scale(1.15)"><g class="flame" style="--d:-0.15s"><circle class="halo" cx="0" cy="-10" r="17" fill="url(#halo)"/><path d="M0 -22C2 -15 7 -9 6 -4C5 1 -5 1 -6 -4C-7 -9 -2 -15 0 -22Z" fill="url(#fire)"/><path d="M0 -12C1 -8 3 -5 2.6 -3C2 -.5 -2 -.5 -2.6 -3C-3 -5 -1 -8 0 -12Z" fill="#fffbe6"/></g></g></svg>
+    <p class="night">Night 4 of 8 · Monday, December 7</p>
+    <p class="eyebrow">Hockey Squad · 2026–27 season · Hanukkah Edition</p>
+    <h1>Festival of <em>Lights</em> Power Rankings</h1>
+    <p class="week-line">Week 10 of 23 · Nov 30 – Dec 6, 2026</p>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Libre+Caslon+Text:wght@700&family=Mrs+Saint+Delafield&display=swap">
+<style>
+  /* The commissioner's memo: the same sheet of paper in every style. */
+  .memo { position: relative; overflow: hidden; margin: 10px 0 0; padding: 20px 18px 18px; background: #fbf8ef; color: #1c1c1c; border-radius: 3px; box-shadow: 0 1px 2px rgba(0, 0, 0, .25), 0 6px 18px rgba(0, 0, 0, .18); font: 400 15px/1.55 "Courier Prime", "Courier New", monospace; text-align: left; letter-spacing: 0; text-transform: none; }
+  .memo-head { display: flex; align-items: center; gap: 12px; padding-bottom: 12px; border-bottom: 3px double #1c1c1c; }
+  .memo-head img { width: 40px; height: auto; flex: none; display: block; }
+  .memo-org { margin: 0; font: 700 17px/1.15 "Libre Caslon Text", Georgia, serif; letter-spacing: .04em; text-transform: uppercase; color: #12233b; }
+  .memo-office { margin: 2px 0 0; font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; color: #5b5b5b; }
+  .memo-title { margin: 14px 0 10px; font: 700 15px/1 "Courier Prime", monospace; letter-spacing: .32em; text-transform: uppercase; color: #1c1c1c; text-shadow: none; }
+  .memo-fields { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; padding-bottom: 12px; border-bottom: 1px solid #1c1c1c; }
+  .memo-fields dt { font-weight: 700; }
+  .memo-fields dd { margin: 0; }
+  .memo-body { padding-top: 12px; display: grid; gap: 10px; }
+  .memo-body p { margin: 0; }
+  .memo-sign { margin: 14px 0 0; display: grid; justify-items: start; }
+  .memo-sign .sig { font: 400 40px/1 "Mrs Saint Delafield", cursive; color: #1d3a8a; margin: 0 0 -4px 6px; }
+  .memo-sign .who { white-space: nowrap; font-size: 13px; border-top: 1px solid #1c1c1c; padding-top: 2px; }
+  .memo-stamp { position: absolute; top: 74px; right: 10px; transform: rotate(-14deg); padding: 3px 10px; border: 3px solid rgba(178, 34, 34, .72); border-radius: 4px; color: rgba(178, 34, 34, .72); font: 700 20px/1.1 "Courier Prime", monospace; letter-spacing: .14em; text-transform: uppercase; pointer-events: none; }
+  .memo-note { margin: 14px 0 0; padding-top: 8px; border-top: 1px dashed #9a958a; font-size: 12px; line-height: 1.4; color: #6b675e; }
+</style>
+<article class="memo" aria-label="Memo from the commissioner">
+  <div class="memo-head">
+    <img src="../../brand/commish-campi.png" alt="" width="40" height="45">
+    <div>
+      <p class="memo-org">Hockey Squad</p>
+      <p class="memo-office">Office of the Commissioner</p>
+    </div>
+  </div>
+  <p class="memo-title">Memorandum</p>
+  <dl class="memo-fields">
+    <dt>TO:</dt><dd>All Franchise Owners</dd>
+    <dt>FROM:</dt><dd>The Commissioner</dd>
+    <dt>DATE:</dt><dd>Monday, December 7, 2026</dd>
+    <dt>RE:</dt><dd>Week 10 Proceedings</dd>
+  </dl>
+  <div class="memo-body"><p>WHEREAS the Week 10 matchup period, running Monday, November 30 through Sunday, December 6, 2026, has concluded, and the results thereof have been duly certified, the Office of the Commissioner hereby enters the following into the record.</p><p><strong>Item 1.</strong> The League extends its formal well-wishes to all members of the tribe upon the commencement of Hanukkah. Following years of petitions by the Commissioner's spouse, Dan of Maximum Penalty did extend an invitation for the second night, at which homemade latkes and Top Pot donuts were served. The Commissioner finds said latkes to have rocked, and loved the introduction to latkes and apple sauce.</p><p><strong>Item 2.</strong> Let the record reflect that another fire has been lit. 🎶Hey! Hey baby (Luc Dubois)🎶, owned by Tuvin and formerly a weekly fixture at the bottom of the power rankings, did defeat HutsonBrothersRazzleDazzleShow 123.3 to 67.1. This constitutes both the high and the low score of the period, and a third (3) consecutive victory. Congratulations are hereby entered.</p><p><strong>Item 3.</strong> In a contest bearing the potential for an international incident, the Tapps Tiger Muskies defeated the Chiang Mai Knockouts 97.2 to 75.4. The Muskies now stand at 9-1 on a four-game (4) winning streak. Kenton is advised that thirteen (13) weeks remain, and that premature high-stepping has been noted in the chat.</p><p><strong>Item 4.</strong> The bottom of the League, comprising seven (7) franchises between 5-5 and 3-7, remains undecided as to whether it wishes to be good. Someone must step up and make the playoffs.</p><p>The League shall observe how this shakes out, and who wants it more is still an open question. So ordered.</p></div>
+  <p class="memo-sign"><span class="sig">D. Campi</span><span class="who">Commissioner, Hockey Squad</span></p>
+  
+  
+</article>
+
+    <div class="intro"></div>
+  </header>
+
+  <section aria-labelledby="week-head">
+    <h2 class="section" id="week-head">🪙 Week 10 results</h2>
+    <div class="games"><div class="game"><div class="line win"><img class="logo sm" src="../../logos/837b7edd2f93.jpg" alt="" loading="lazy"><span class="nm">The atlanta thrashers</span><span class="sc">98.6</span></div><div class="line "><img class="logo sm" src="../../logos/174dc1637504.jpg" alt="" loading="lazy"><span class="nm">Commish Campi</span><span class="sc">77.6</span></div></div> <div class="game"><div class="line win"><img class="logo sm" src="../../logos/fc145f8cdeba.jpg" alt="" loading="lazy"><span class="nm">Tapps Tiger Muskies</span><span class="sc">97.2</span></div><div class="line "><img class="logo sm" src="../../logos/b9aa2dd6b01a.jpg" alt="" loading="lazy"><span class="nm">Chiang Mai Knockouts</span><span class="sc">75.4</span></div></div> <div class="game"><div class="line win"><img class="logo sm" src="../../logos/2280fcbda742.jpg" alt="" loading="lazy"><span class="nm">🎶Hey! Hey baby (Luc Dubois)🎶</span><span class="sc">123.3</span></div><div class="line "><img class="logo sm" src="../../logos/61ce05505ade.jpg" alt="" loading="lazy"><span class="nm">HutsonBrothersRazzleDazzleShow</span><span class="sc">67.1</span></div></div> <div class="game"><div class="line win"><img class="logo sm" src="../../logos/d7da6018c847.jpg" alt="" loading="lazy"><span class="nm">Danimals</span><span class="sc">99.9</span></div><div class="line "><img class="logo sm" src="../../logos/3cf3c8f5cf35.jpg" alt="" loading="lazy"><span class="nm">Liberate The Big Squid</span><span class="sc">77.9</span></div></div> <div class="game"><div class="line win"><img class="logo sm" src="../../logos/903e9365a63f.jpg" alt="" loading="lazy"><span class="nm">JAIGNER 69ers</span><span class="sc">111.4</span></div><div class="line "><img class="logo sm" src="../../logos/8342e4526b95.jpg" alt="" loading="lazy"><span class="nm">Maximum Penalty</span><span class="sc">110.3</span></div></div></div>
+    <dl class="awards"><div class="award"><dt>High score</dt><dd><span class="big">123.3</span><span class="by">🎶Hey! Hey baby (Luc Dubois)🎶</span></dd></div><div class="award"><dt>Low score</dt><dd><span class="big">67.1</span><span class="by">HutsonBrothersRazzleDazzleShow</span></dd></div><div class="award"><dt>Closest game</dt><dd><span class="big">1.1 pts</span><span class="by">JAIGNER 69ers over Maximum Penalty</span></dd></div><div class="award"><dt>Biggest blowout</dt><dd><span class="big">56.2 pts</span><span class="by">🎶Hey! Hey baby (Luc Dubois)🎶 over HutsonBrothersRazzleDazzleShow</span></dd></div><div class="award"><dt>Tough luck</dt><dd><span class="big">110.3</span><span class="by">Maximum Penalty outscored 7 of 9 teams and still lost</span></dd></div><div class="award"><dt>Player of the week</dt><dd><span class="big">18.6 pts</span><span class="by">Brandon Montour (D, SEA) for 🎶Hey! Hey baby (Luc Dubois)🎶</span></dd></div></dl>
+  </section>
+
+  <section aria-labelledby="rank-head">
+    <h2 class="section" id="rank-head">🕯️ Current Power Rankings</h2>
+    <section class="tier-group tier-1"><h2 class="tier"><span>The Favorites (for now)</span></h2>
+      <article class="team" id="team-3">
+        <span class="perch rank-1" aria-hidden="true"><svg viewBox="0 0 40 60"><use href="#dreidel"/></svg></span>
+        <div class="num-row"><span class="num">1</span><span class="move same" title="No change">–</span></div>
+        <div class="photo"><img class="logo " src="../../logos/fc145f8cdeba.jpg" alt="" loading="lazy"></div>
+        
+        <div class="panels">
+          <h3 class="name">Tapps Tiger Muskies</h3>
+          <p class="band">Kenton Barker</p>
+          <p class="bio"><span><b>Record:</b> 9-1</span><span><b>Place:</b> 1st (1st Apples)</span><span><b>Streak:</b> W4</span><span><b>Last week:</b> #1</span></p>
+        </div>
+        <p class="wk-score"><span class="wk-pts">97.2</span><span class="wk-label">Week 10</span></p>
+        <div class="record">
+          <h4>Hockey Squad record<span> / fiche du Hockey Squad</span></h4>
+          <table>
+            <thead><tr><th>Wk</th><th>Opponent</th><th>Res</th><th>PF</th><th>PA</th></tr></thead>
+            <tbody><tr><td>6</td><td class="opp">HutsonBrothersRazzleDazzleShow</td><td class="res l">L</td><td>116.4</td><td>119.7</td></tr><tr><td>7</td><td class="opp">JAIGNER 69ers</td><td class="res w">W</td><td>88.4</td><td>60.0</td></tr><tr><td>8</td><td class="opp">Maximum Penalty</td><td class="res w">W</td><td>107.9</td><td>70.5</td></tr><tr><td>9</td><td class="opp">Liberate The Big Squid</td><td class="res w">W</td><td>120.6</td><td>89.8</td></tr><tr><td>10</td><td class="opp">Chiang Mai Knockouts</td><td class="res w">W</td><td>97.2</td><td>75.4</td></tr></tbody>
+            <tfoot><tr><th colspan="2">Season totals</th><td><span class="rec">9-1</span></td><td>1,062.2</td><td>828.3</td></tr></tfoot>
+          </table>
+          <div class="note"><p>Massive win to stay a couple games up on Scott and the rest of the league. Congrats on the East v West Bowl victory. at 9-1, IS THIS THE YEAR KENTON MAKES THE PLAYOFFS?!</p></div>
+        </div>
+      </article>
+      <article class="team" id="team-7">
+        <span class="perch rank-2" aria-hidden="true"><svg viewBox="0 0 40 60"><use href="#dreidel"/></svg></span>
+        <div class="num-row"><span class="num">2</span><span class="move same" title="No change">–</span></div>
+        <div class="photo"><img class="logo " src="../../logos/b9aa2dd6b01a.jpg" alt="" loading="lazy"></div>
+        <button class="cups" type="button" aria-label="2-time champion: 2024–25, 2025–26"><svg viewBox="0 0 24 32" aria-hidden="true"><g fill="#f4c430" stroke="#7a5b00" stroke-width="1.2"><path d="M6.5 1.5h11l-1.2 5.2a4.4 4.4 0 0 1-8.6 0Z"/><rect x="10.3" y="9.6" width="3.4" height="2.6"/><rect x="8" y="12.2" width="8" height="4" rx=".6"/><rect x="6.4" y="16.2" width="11.2" height="5" rx=".6"/><rect x="4.8" y="21.2" width="14.4" height="9" rx="1"/></g><path d="M8.6 3h2.2l-.4 3.4" fill="none" stroke="#fff6c8" stroke-width="1.1" stroke-linecap="round"/></svg><svg viewBox="0 0 24 32" aria-hidden="true"><g fill="#f4c430" stroke="#7a5b00" stroke-width="1.2"><path d="M6.5 1.5h11l-1.2 5.2a4.4 4.4 0 0 1-8.6 0Z"/><rect x="10.3" y="9.6" width="3.4" height="2.6"/><rect x="8" y="12.2" width="8" height="4" rx=".6"/><rect x="6.4" y="16.2" width="11.2" height="5" rx=".6"/><rect x="4.8" y="21.2" width="14.4" height="9" rx="1"/></g><path d="M8.6 3h2.2l-.4 3.4" fill="none" stroke="#fff6c8" stroke-width="1.1" stroke-linecap="round"/></svg><span class="cups-tip" aria-hidden="true">2-time champion: 2024–25, 2025–26</span></button>
+        <div class="panels">
+          <h3 class="name">Chiang Mai Knockouts</h3>
+          <p class="band">Scott Kalma</p>
+          <p class="bio"><span><b>Record:</b> 7-3</span><span><b>Place:</b> 3rd (2nd Apples)</span><span><b>Streak:</b> L1</span><span><b>Last week:</b> #2</span></p>
+        </div>
+        <p class="wk-score"><span class="wk-pts">75.4</span><span class="wk-label">Week 10</span></p>
+        <div class="record">
+          <h4>Hockey Squad record<span> / fiche du Hockey Squad</span></h4>
+          <table>
+            <thead><tr><th>Wk</th><th>Opponent</th><th>Res</th><th>PF</th><th>PA</th></tr></thead>
+            <tbody><tr><td>6</td><td class="opp">Maximum Penalty</td><td class="res l">L</td><td>102.6</td><td>127.8</td></tr><tr><td>7</td><td class="opp">🎶Hey! Hey baby (Luc Dubois)🎶</td><td class="res w">W</td><td>108.0</td><td>69.2</td></tr><tr><td>8</td><td class="opp">Commish Campi</td><td class="res w">W</td><td>94.0</td><td>74.7</td></tr><tr><td>9</td><td class="opp">HutsonBrothersRazzleDazzleShow</td><td class="res w">W</td><td>95.1</td><td>89.2</td></tr><tr><td>10</td><td class="opp">Tapps Tiger Muskies</td><td class="res l">L</td><td>75.4</td><td>97.2</td></tr></tbody>
+            <tfoot><tr><th colspan="2">Season totals</th><td><span class="rec">7-3</span></td><td>914.6</td><td>826.5</td></tr></tfoot>
+          </table>
+          <div class="note"><p>Tough break this week, but, still only two games out of first with over half the season to go.</p></div>
+        </div>
+      </article>
+      <article class="team" id="team-8">
+        <span class="perch rank-3" aria-hidden="true"><svg viewBox="0 0 40 60"><use href="#dreidel"/></svg></span>
+        <div class="num-row"><span class="num">3</span><span class="move same" title="No change">–</span></div>
+        <div class="photo"><img class="logo " src="../../logos/61ce05505ade.jpg" alt="" loading="lazy"></div>
+        
+        <div class="panels">
+          <h3 class="name">HutsonBrothersRazzleDazzleShow</h3>
+          <p class="band">Ryan Barinbaum</p>
+          <p class="bio"><span><b>Record:</b> 6-4</span><span><b>Place:</b> 2nd (1st Dudes)</span><span><b>Streak:</b> L2</span><span><b>Last week:</b> #3</span></p>
+        </div>
+        <p class="wk-score"><span class="wk-pts">67.1</span><span class="wk-label">Week 10</span></p>
+        <div class="record">
+          <h4>Hockey Squad record<span> / fiche du Hockey Squad</span></h4>
+          <table>
+            <thead><tr><th>Wk</th><th>Opponent</th><th>Res</th><th>PF</th><th>PA</th></tr></thead>
+            <tbody><tr><td>6</td><td class="opp">Tapps Tiger Muskies</td><td class="res w">W</td><td>119.7</td><td>116.4</td></tr><tr><td>7</td><td class="opp">Liberate The Big Squid</td><td class="res w">W</td><td>86.1</td><td>78.6</td></tr><tr><td>8</td><td class="opp">Danimals</td><td class="res w">W</td><td>131.2</td><td>40.7</td></tr><tr><td>9</td><td class="opp">Chiang Mai Knockouts</td><td class="res l">L</td><td>89.2</td><td>95.1</td></tr><tr><td>10</td><td class="opp">🎶Hey! Hey baby (Luc Dubois)🎶</td><td class="res l">L</td><td>67.1</td><td>123.3</td></tr></tbody>
+            <tfoot><tr><th colspan="2">Season totals</th><td><span class="rec">6-4</span></td><td>982.4</td><td>936.3</td></tr></tfoot>
+          </table>
+          <div class="note"><p>Oy Vey. Back at it next week.</p></div>
+        </div>
+      </article></section><section class="tier-group tier-2"><h2 class="tier"><span>.500 is very good in this league</span></h2>
+      <article class="team" id="team-9">
+        <span class="perch rank-4" aria-hidden="true"><svg viewBox="0 0 40 60"><use href="#dreidel"/></svg></span>
+        <div class="num-row"><span class="num">4</span><span class="move up" title="Up 1">▲1</span></div>
+        <div class="photo"><img class="logo " src="../../logos/d7da6018c847.jpg" alt="" loading="lazy"></div>
+        <button class="cups" type="button" aria-label="Champion 2022–23"><svg viewBox="0 0 24 32" aria-hidden="true"><g fill="#f4c430" stroke="#7a5b00" stroke-width="1.2"><path d="M6.5 1.5h11l-1.2 5.2a4.4 4.4 0 0 1-8.6 0Z"/><rect x="10.3" y="9.6" width="3.4" height="2.6"/><rect x="8" y="12.2" width="8" height="4" rx=".6"/><rect x="6.4" y="16.2" width="11.2" height="5" rx=".6"/><rect x="4.8" y="21.2" width="14.4" height="9" rx="1"/></g><path d="M8.6 3h2.2l-.4 3.4" fill="none" stroke="#fff6c8" stroke-width="1.1" stroke-linecap="round"/></svg><span class="cups-tip" aria-hidden="true">Champion 2022–23</span></button>
+        <div class="panels">
+          <h3 class="name">Danimals</h3>
+          <p class="band">Dan Campi</p>
+          <p class="bio"><span><b>Record:</b> 5-5</span><span><b>Place:</b> 5th (3rd Apples)</span><span><b>Streak:</b> W2</span><span><b>Last week:</b> #5</span></p>
+        </div>
+        <p class="wk-score"><span class="wk-pts">99.9</span><span class="wk-label">Week 10</span></p>
+        <div class="record">
+          <h4>Hockey Squad record<span> / fiche du Hockey Squad</span></h4>
+          <table>
+            <thead><tr><th>Wk</th><th>Opponent</th><th>Res</th><th>PF</th><th>PA</th></tr></thead>
+            <tbody><tr><td>6</td><td class="opp">🎶Hey! Hey baby (Luc Dubois)🎶</td><td class="res w">W</td><td>92.8</td><td>85.2</td></tr><tr><td>7</td><td class="opp">Commish Campi</td><td class="res w">W</td><td>98.8</td><td>78.8</td></tr><tr><td>8</td><td class="opp">HutsonBrothersRazzleDazzleShow</td><td class="res l">L</td><td>40.7</td><td>131.2</td></tr><tr><td>9</td><td class="opp">The atlanta thrashers</td><td class="res w">W</td><td>76.6</td><td>75.1</td></tr><tr><td>10</td><td class="opp">Liberate The Big Squid</td><td class="res w">W</td><td>99.9</td><td>77.9</td></tr></tbody>
+            <tfoot><tr><th colspan="2">Season totals</th><td><span class="rec">5-5</span></td><td>769.4</td><td>884.5</td></tr></tfoot>
+          </table>
+          <div class="note"><p>Danimals and his festive mascots are slowly climbing the poles after a rough start to the season. Playing the long game in the draft is paying off.</p></div>
+        </div>
+      </article>
+      <article class="team" id="team-6">
+        <span class="perch rank-5" aria-hidden="true"><svg viewBox="0 0 40 60"><use href="#dreidel"/></svg></span>
+        <div class="num-row"><span class="num">5</span><span class="move up" title="Up 1">▲1</span></div>
+        <div class="photo"><img class="logo " src="../../logos/903e9365a63f.jpg" alt="" loading="lazy"></div>
+        
+        <div class="panels">
+          <h3 class="name">JAIGNER 69ers</h3>
+          <p class="band">Joe Aigner</p>
+          <p class="bio"><span><b>Record:</b> 5-5</span><span><b>Place:</b> 4th (2nd Dudes)</span><span><b>Streak:</b> W1</span><span><b>Last week:</b> #6</span></p>
+        </div>
+        <p class="wk-score"><span class="wk-pts">111.4</span><span class="wk-label">Week 10</span></p>
+        <div class="record">
+          <h4>Hockey Squad record<span> / fiche du Hockey Squad</span></h4>
+          <table>
+            <thead><tr><th>Wk</th><th>Opponent</th><th>Res</th><th>PF</th><th>PA</th></tr></thead>
+            <tbody><tr><td>6</td><td class="opp">The atlanta thrashers</td><td class="res l">L</td><td>96.1</td><td>109.5</td></tr><tr><td>7</td><td class="opp">Tapps Tiger Muskies</td><td class="res l">L</td><td>60.0</td><td>88.4</td></tr><tr><td>8</td><td class="opp">Liberate The Big Squid</td><td class="res w">W</td><td>113.1</td><td>78.3</td></tr><tr><td>9</td><td class="opp">Commish Campi</td><td class="res l">L</td><td>71.0</td><td>87.3</td></tr><tr><td>10</td><td class="opp">Maximum Penalty</td><td class="res w">W</td><td>111.4</td><td>110.3</td></tr></tbody>
+            <tfoot><tr><th colspan="2">Season totals</th><td><span class="rec">5-5</span></td><td>927.5</td><td>906.9</td></tr></tfoot>
+          </table>
+          <div class="note"><p>Win of the week! 1.1 points. Can't get much closer than that</p></div>
+        </div>
+      </article></section><section class="tier-group tier-3"><h2 class="tier"><span>One of these teams will make the playoff by default</span></h2>
+      <article class="team" id="team-10">
+        <span class="perch rank-6" aria-hidden="true"><svg viewBox="0 0 40 60"><use href="#dreidel"/></svg></span>
+        <div class="num-row"><span class="num">6</span><span class="move up" title="Up 1">▲1</span></div>
+        <div class="photo"><img class="logo " src="../../logos/2280fcbda742.jpg" alt="" loading="lazy"></div>
+        
+        <div class="panels">
+          <h3 class="name">🎶Hey! Hey baby (Luc Dubois)🎶</h3>
+          <p class="band">Alex Tuvin</p>
+          <p class="bio"><span><b>Record:</b> 4-6</span><span><b>Place:</b> 6th (3rd Dudes)</span><span><b>Streak:</b> W3</span><span><b>Last week:</b> #7</span></p>
+        </div>
+        <p class="wk-score"><span class="wk-pts">123.3</span><span class="wk-label">Week 10</span></p>
+        <div class="record">
+          <h4>Hockey Squad record<span> / fiche du Hockey Squad</span></h4>
+          <table>
+            <thead><tr><th>Wk</th><th>Opponent</th><th>Res</th><th>PF</th><th>PA</th></tr></thead>
+            <tbody><tr><td>6</td><td class="opp">Danimals</td><td class="res l">L</td><td>85.2</td><td>92.8</td></tr><tr><td>7</td><td class="opp">Chiang Mai Knockouts</td><td class="res l">L</td><td>69.2</td><td>108.0</td></tr><tr><td>8</td><td class="opp">The atlanta thrashers</td><td class="res w">W</td><td>73.0</td><td>68.2</td></tr><tr><td>9</td><td class="opp">Maximum Penalty</td><td class="res w">W</td><td>95.5</td><td>76.3</td></tr><tr><td>10</td><td class="opp">HutsonBrothersRazzleDazzleShow</td><td class="res w">W</td><td>123.3</td><td>67.1</td></tr></tbody>
+            <tfoot><tr><th colspan="2">Season totals</th><td><span class="rec">4-6</span></td><td>838.2</td><td>848.8</td></tr></tfoot>
+          </table>
+          <div class="note"><p>Ladys and Gentlemen welcome to the Razzle Dazzle Show! This team proves how quickly you can climb in this league. Bottom dwelling and looking bleak for weeks. Now hunting playoffs, dishing out the biggest blowout, and high score for the week. Look out.</p></div>
+        </div>
+      </article>
+      <article class="team" id="team-5">
+        <span class="perch rank-7" aria-hidden="true"><svg viewBox="0 0 40 60"><use href="#dreidel"/></svg></span>
+        <div class="num-row"><span class="num">7</span><span class="move up" title="Up 2">▲2</span></div>
+        <div class="photo"><img class="logo " src="../../logos/837b7edd2f93.jpg" alt="" loading="lazy"></div>
+        
+        <div class="panels">
+          <h3 class="name">The atlanta thrashers</h3>
+          <p class="band">Caden Crowe</p>
+          <p class="bio"><span><b>Record:</b> 4-6</span><span><b>Place:</b> 7th (4th Apples)</span><span><b>Streak:</b> W1</span><span><b>Last week:</b> #9</span></p>
+        </div>
+        <p class="wk-score"><span class="wk-pts">98.6</span><span class="wk-label">Week 10</span></p>
+        <div class="record">
+          <h4>Hockey Squad record<span> / fiche du Hockey Squad</span></h4>
+          <table>
+            <thead><tr><th>Wk</th><th>Opponent</th><th>Res</th><th>PF</th><th>PA</th></tr></thead>
+            <tbody><tr><td>6</td><td class="opp">JAIGNER 69ers</td><td class="res w">W</td><td>109.5</td><td>96.1</td></tr><tr><td>7</td><td class="opp">Maximum Penalty</td><td class="res w">W</td><td>96.7</td><td>85.5</td></tr><tr><td>8</td><td class="opp">🎶Hey! Hey baby (Luc Dubois)🎶</td><td class="res l">L</td><td>68.2</td><td>73.0</td></tr><tr><td>9</td><td class="opp">Danimals</td><td class="res l">L</td><td>75.1</td><td>76.6</td></tr><tr><td>10</td><td class="opp">Commish Campi</td><td class="res w">W</td><td>98.6</td><td>77.6</td></tr></tbody>
+            <tfoot><tr><th colspan="2">Season totals</th><td><span class="rec">4-6</span></td><td>840.2</td><td>880.5</td></tr></tfoot>
+          </table>
+          <div class="note"><p>Montana State beat Harvard by 29, you beat me by 21. Good weekend for Caden.</p></div>
+        </div>
+      </article>
+      <article class="team" id="team-1">
+        <span class="perch rank-8" aria-hidden="true"><svg viewBox="0 0 40 60"><use href="#dreidel"/></svg></span>
+        <div class="num-row"><span class="num">8</span><span class="move down" title="Down 4">▼4</span></div>
+        <div class="photo"><img class="logo " src="../../logos/174dc1637504.jpg" alt="" loading="lazy"></div>
+        <button class="cups" type="button" aria-label="Champion 2023–24"><svg viewBox="0 0 24 32" aria-hidden="true"><g fill="#f4c430" stroke="#7a5b00" stroke-width="1.2"><path d="M6.5 1.5h11l-1.2 5.2a4.4 4.4 0 0 1-8.6 0Z"/><rect x="10.3" y="9.6" width="3.4" height="2.6"/><rect x="8" y="12.2" width="8" height="4" rx=".6"/><rect x="6.4" y="16.2" width="11.2" height="5" rx=".6"/><rect x="4.8" y="21.2" width="14.4" height="9" rx="1"/></g><path d="M8.6 3h2.2l-.4 3.4" fill="none" stroke="#fff6c8" stroke-width="1.1" stroke-linecap="round"/></svg><span class="cups-tip" aria-hidden="true">Champion 2023–24</span></button>
+        <div class="panels">
+          <h3 class="name">Commish Campi</h3>
+          <p class="band">David Campi</p>
+          <p class="bio"><span><b>Record:</b> 4-6</span><span><b>Place:</b> 8th (4th Dudes)</span><span><b>Streak:</b> L1</span><span><b>Last week:</b> #4</span></p>
+        </div>
+        <p class="wk-score"><span class="wk-pts">77.6</span><span class="wk-label">Week 10</span></p>
+        <div class="record">
+          <h4>Hockey Squad record<span> / fiche du Hockey Squad</span></h4>
+          <table>
+            <thead><tr><th>Wk</th><th>Opponent</th><th>Res</th><th>PF</th><th>PA</th></tr></thead>
+            <tbody><tr><td>6</td><td class="opp">Liberate The Big Squid</td><td class="res l">L</td><td>92.2</td><td>103.1</td></tr><tr><td>7</td><td class="opp">Danimals</td><td class="res l">L</td><td>78.8</td><td>98.8</td></tr><tr><td>8</td><td class="opp">Chiang Mai Knockouts</td><td class="res l">L</td><td>74.7</td><td>94.0</td></tr><tr><td>9</td><td class="opp">JAIGNER 69ers</td><td class="res w">W</td><td>87.3</td><td>71.0</td></tr><tr><td>10</td><td class="opp">The atlanta thrashers</td><td class="res l">L</td><td>77.6</td><td>98.6</td></tr></tbody>
+            <tfoot><tr><th colspan="2">Season totals</th><td><span class="rec">4-6</span></td><td>862.5</td><td>931.3</td></tr></tfoot>
+          </table>
+          <div class="note"><p>Thrashed by the Thrashers, last week was a fluke, this team stinks.</p></div>
+        </div>
+      </article>
+      <article class="team" id="team-4">
+        <span class="perch rank-9" aria-hidden="true"><svg viewBox="0 0 40 60"><use href="#dreidel"/></svg></span>
+        <div class="num-row"><span class="num">9</span><span class="move down" title="Down 1">▼1</span></div>
+        <div class="photo"><img class="logo " src="../../logos/8342e4526b95.jpg" alt="" loading="lazy"></div>
+        
+        <div class="panels">
+          <h3 class="name">Maximum Penalty</h3>
+          <p class="band">Danny Degginger</p>
+          <p class="bio"><span><b>Record:</b> 3-7</span><span><b>Place:</b> 9th (5th Dudes)</span><span><b>Streak:</b> L4</span><span><b>Last week:</b> #8</span></p>
+        </div>
+        <p class="wk-score"><span class="wk-pts">110.3</span><span class="wk-label">Week 10</span></p>
+        <div class="record">
+          <h4>Hockey Squad record<span> / fiche du Hockey Squad</span></h4>
+          <table>
+            <thead><tr><th>Wk</th><th>Opponent</th><th>Res</th><th>PF</th><th>PA</th></tr></thead>
+            <tbody><tr><td>6</td><td class="opp">Chiang Mai Knockouts</td><td class="res w">W</td><td>127.8</td><td>102.6</td></tr><tr><td>7</td><td class="opp">The atlanta thrashers</td><td class="res l">L</td><td>85.5</td><td>96.7</td></tr><tr><td>8</td><td class="opp">Tapps Tiger Muskies</td><td class="res l">L</td><td>70.5</td><td>107.9</td></tr><tr><td>9</td><td class="opp">🎶Hey! Hey baby (Luc Dubois)🎶</td><td class="res l">L</td><td>76.3</td><td>95.5</td></tr><tr><td>10</td><td class="opp">JAIGNER 69ers</td><td class="res l">L</td><td>110.3</td><td>111.4</td></tr></tbody>
+            <tfoot><tr><th colspan="2">Season totals</th><td><span class="rec">3-7</span></td><td>912.1</td><td>910.6</td></tr></tfoot>
+          </table>
+          <div class="note"><p>The toughest of luck. 1.1 point loss and outscored 7 teams in a loss. Much better than your record indicates. Still a lot of season left to climb.</p></div>
+        </div>
+      </article>
+      <article class="team" id="team-guest-kraken-penalty-kill">
+        <span class="perch rank-10" aria-hidden="true"><svg viewBox="0 0 40 60"><use href="#dreidel"/></svg></span>
+        <div class="num-row"><span class="num">10</span></div>
+        <div class="photo"><img class="logo " src="../../logos/kraken-penalty-kill.png" alt="" loading="lazy"></div>
+        
+        <div class="panels">
+          <h3 class="name">Kraken Penalty Kill</h3>
+          <p class="band">Seattle Kraken</p>
+          <p class="bio"><span><b>Kills:</b> 57 of 83</span><span><b>Place:</b> 31st of 32 (NHL)</span><span><b>Last week:</b> Not ranked</span></p>
+        </div>
+        <p class="wk-score"><span class="wk-pts">–</span><span class="wk-label">Week 10</span></p>
+        <div class="record">
+          <h4>Kraken penalty kill record</h4>
+          <table><thead><tr><th>Penalty kill</th><th style="text-align: right">2026–27</th></tr></thead><tbody><tr><td>Times shorthanded</td><td style="text-align: right">83</td></tr><tr><td>Power-play goals allowed</td><td style="text-align: right">26</td></tr><tr><td>Shorthanded goals scored</td><td style="text-align: right">0</td></tr></tbody><tfoot><tr><th>Kill rate</th><td style="text-align: right">68.7% (31st of 32)</td></tr></tfoot></table>
+          <div class="note"><p>Just terrible, but, maybe thinking about considering getting better?</p></div>
+        </div>
+      </article>
+      <article class="team" id="team-2">
+        <span class="perch rank-11" aria-hidden="true"><svg viewBox="0 0 40 60"><use href="#dreidel"/></svg></span>
+        <div class="num-row"><span class="num">11</span><span class="move down" title="Down 1">▼1</span></div>
+        <div class="photo"><img class="logo " src="../../logos/3cf3c8f5cf35.jpg" alt="" loading="lazy"></div>
+        <button class="cups" type="button" aria-label="Champion 2021–22"><svg viewBox="0 0 24 32" aria-hidden="true"><g fill="#f4c430" stroke="#7a5b00" stroke-width="1.2"><path d="M6.5 1.5h11l-1.2 5.2a4.4 4.4 0 0 1-8.6 0Z"/><rect x="10.3" y="9.6" width="3.4" height="2.6"/><rect x="8" y="12.2" width="8" height="4" rx=".6"/><rect x="6.4" y="16.2" width="11.2" height="5" rx=".6"/><rect x="4.8" y="21.2" width="14.4" height="9" rx="1"/></g><path d="M8.6 3h2.2l-.4 3.4" fill="none" stroke="#fff6c8" stroke-width="1.1" stroke-linecap="round"/></svg><span class="cups-tip" aria-hidden="true">Champion 2021–22</span></button>
+        <div class="panels">
+          <h3 class="name">Liberate The Big Squid</h3>
+          <p class="band">David Degginger</p>
+          <p class="bio"><span><b>Record:</b> 3-7</span><span><b>Place:</b> 10th (5th Apples)</span><span><b>Streak:</b> L4</span><span><b>Last week:</b> #10</span></p>
+        </div>
+        <p class="wk-score"><span class="wk-pts">77.9</span><span class="wk-label">Week 10</span></p>
+        <div class="record">
+          <h4>Hockey Squad record<span> / fiche du Hockey Squad</span></h4>
+          <table>
+            <thead><tr><th>Wk</th><th>Opponent</th><th>Res</th><th>PF</th><th>PA</th></tr></thead>
+            <tbody><tr><td>6</td><td class="opp">Commish Campi</td><td class="res w">W</td><td>103.1</td><td>92.2</td></tr><tr><td>7</td><td class="opp">HutsonBrothersRazzleDazzleShow</td><td class="res l">L</td><td>78.6</td><td>86.1</td></tr><tr><td>8</td><td class="opp">JAIGNER 69ers</td><td class="res l">L</td><td>78.3</td><td>113.1</td></tr><tr><td>9</td><td class="opp">Tapps Tiger Muskies</td><td class="res l">L</td><td>89.8</td><td>120.6</td></tr><tr><td>10</td><td class="opp">Danimals</td><td class="res l">L</td><td>77.9</td><td>99.9</td></tr></tbody>
+            <tfoot><tr><th colspan="2">Season totals</th><td><span class="rec">3-7</span></td><td>841.7</td><td>997.1</td></tr></tfoot>
+          </table>
+          <div class="note"><p>When I ran into David at the Kraken game he mentioned that his team should be ranked lower than 10. I agree. here we are.</p></div>
+        </div>
+      </article></section>
+  </section>
+
+  <footer>
+    <p>Stats from ESPN through Sunday, Dec 6. Rankings are the commissioner&#x27;s opinion and don&#x27;t change the standings.</p>
+    <p class="chag">Happy Hanukkah, Hockey Squad <span lang="he" dir="rtl">חג שמח</span></p>
+    <div class="dreidel-key">
+      <span class="key-title">The tier letters are dreidel sides</span>
+      <b lang="he">ג</b><span>Gimel: take the whole pot</span>
+      <b lang="he">ה</b><span>Hey: take half</span>
+      <b lang="he">נ</b><span>Nun: nothing happens</span>
+      <b lang="he">ש</b><span>Shin: put one in</span>
+    </div>
+    <p class="feast" aria-hidden="true">🕯️ 🍩 🥔 🪙 🫒 🕯️</p>
+  </footer>
+  <span class="gelt g1" aria-hidden="true">🪙</span><span class="gelt g2" aria-hidden="true">🪙</span>
+  <span class="roll" aria-hidden="true"><svg viewBox="0 0 40 60"><use href="#dreidel"/></svg></span>
+</main>
+<style>
+  /* Same white card in every style, so the navy and green brand reads on dark pages too. */
+  .built-by { box-sizing: border-box; width: calc(100% - 32px); margin: 28px auto calc(24px + env(safe-area-inset-bottom, 0px)); max-width: 420px; background: #fff; color: #1d2a3a; border-radius: 14px; padding: 22px 20px 20px; display: grid; justify-items: center; gap: 14px; text-align: center; font: 400 15px/1.45 -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; box-shadow: 0 1px 3px rgba(0, 0, 0, .18); }
+  .built-by .by { margin: 0; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #6b7684; }
+  .built-by .mark { display: grid; justify-items: center; gap: 10px; text-decoration: none; border-radius: 6px; }
+  .built-by .mark:focus-visible { outline: 2px solid #1f6b3a; outline-offset: 4px; }
+  .built-by .folder { height: 56px; width: auto; display: block; }
+  .built-by .word { height: 22px; width: auto; display: block; }
+  .built-by .pitch { margin: 0; max-width: 30ch; font-size: 16px; font-weight: 500; color: #1d2a3a; }
+  .built-by .contact { margin: 0; padding: 12px 0 0; list-style: none; border-top: 1px solid #e3e6ea; width: 100%; display: grid; gap: 6px; }
+  .built-by .contact a { color: #1f6b3a; font-weight: 600; text-decoration: none; }
+  .built-by .contact a:hover { text-decoration: underline; }
+</style>
+<aside class="built-by" aria-label="Built by Condition Works">
+  <p class="by">Built by</p>
+  <a class="mark" href="https://www.conditionworks.ai" aria-label="Condition Works">
+    <img class="folder" src="../../brand/logo-folder.png" alt="" width="156" height="144">
+    <img class="word" src="../../brand/logo-wordmark.png" alt="Condition Works" width="450" height="48">
+  </a>
+  <p class="pitch">Curious how AI applies to your work specifically? Let’s chat.</p>
+  <ul class="contact">
+    <li><a href="mailto:david@conditionworks.ai">david@conditionworks.ai</a></li>
+    <li><a href="tel:+14257368851">425-736-8851</a></li>
+    <li><a href="https://www.conditionworks.ai">conditionworks.ai</a></li>
+    <li><a href="https://cal.com/conditionworks/introduction-meeting?ref=power-rankings">Book an intro call</a></li>
+  </ul>
+</aside>
+
+</body>
+</html>
